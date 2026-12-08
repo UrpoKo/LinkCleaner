@@ -197,3 +197,7 @@ Centralized deployment needs the files on a real HTTPS host that every user's Ou
    version, button text, permissions) means uploading the new manifest in **Integrated apps** again.
 
 Users who sideloaded the test version should remove it first, because both use the same `<Id>`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
