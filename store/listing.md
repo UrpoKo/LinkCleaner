@@ -6,6 +6,18 @@ in the order the pages ask for it. Images are in this folder; the package is bui
 
 ---
 
+## Before you register (from the App Developer Agreement v8.11)
+
+- **Account type: Individual.** The agreement (section 2) requires a Company account only if you publish in
+  relation to your business, trade or profession. This is a free personal project.
+- **Support email is public.** Microsoft may show the Partner Center support email on the store page
+  (section 2). Use the GitHub Issues link or a separate address, not your work or main email.
+- **Your own license must be in the listing.** If it isn't, Microsoft's Standard Application License
+  Terms apply to users, and they forbid copying the extension (section 4(i), Exhibit G).
+  The description below therefore states the Apache 2.0 license, and the zip contains LICENSE and NOTICE.
+
+---
+
 ## Package
 
 Upload `dist/linkcleaner-extension-1.3.0.zip`.
@@ -49,7 +61,7 @@ Name, short description and version are read from `browser-extension/manifest.js
 
 ## Store listing (English)
 
-**Description** (≈1,700 characters; the store requires 250–10,000)
+**Description** (≈1,900 characters; the store requires 250–10,000)
 
 ```
 Paste a link and see where it really goes.
@@ -72,7 +84,8 @@ Links that decode to anything other than a normal web address (for example javas
 
 Note: opening a cleaned link skips the click-time check of your email security service. Only open links you trust.
 
-Open source (Apache 2.0): https://github.com/UrpoKo/LinkCleaner
+License: this extension is licensed to you under the Apache License 2.0, not under the Microsoft Standard Application License Terms. Full license: https://github.com/UrpoKo/LinkCleaner/blob/main/LICENSE
+Source code: https://github.com/UrpoKo/LinkCleaner
 
 Not affiliated with or endorsed by Proofpoint, Inc. or Microsoft Corporation.
 ```

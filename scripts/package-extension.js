@@ -54,7 +54,13 @@ function crc32(buf) {
 const DOS_TIME = 0;
 const DOS_DATE = ((2026 - 1980) << 9) | (1 << 5) | 1;
 
-const files = listFiles(SRC);
+// The license travels with the package, so users of the store build get the Apache 2.0
+// terms and the NOTICE (Microsoft's Standard Application License Terms apply otherwise).
+const files = [
+  ...listFiles(SRC),
+  { rel: 'LICENSE', full: path.join(ROOT, 'LICENSE') },
+  { rel: 'NOTICE', full: path.join(ROOT, 'NOTICE') },
+];
 const parts = [];
 const central = [];
 let offset = 0;
