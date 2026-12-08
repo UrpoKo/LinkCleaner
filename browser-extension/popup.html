@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UrpoKo's LinkCleaner</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="decode.js"></script>
+  <script src="links.js"></script>
+  <script src="tracking.js"></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" alt="" width="20" height="20">
+    <h1>UrpoKo's LinkCleaner</h1>
+  </header>
+
+  <section class="paste">
+    <label for="input">Paste a link</label>
+    <textarea id="input" rows="3" spellcheck="false"
+      placeholder="Press Ctrl+V to paste a link here, or paste a whole block of text with links"></textarea>
+    <div class="row">
+      <button type="button" id="pasteBtn" class="primary">Paste from clipboard</button>
+      <button type="button" id="clearBtn">Clear</button>
+      <span id="hint"></span>
+    </div>
+  </section>
+
+  <p id="status"></p>
+  <ul id="results"></ul>
+
+  <footer>
+    <label class="check"><input type="checkbox" id="stripTracking" checked> Remove marketing and tracking parameters</label>
+    <p class="note">Runs on this computer; nothing is sent anywhere. Opening a link here skips
+      Proofpoint's click-time check, so only open links you trust.</p>
+  </footer>
+</body>
+</html>

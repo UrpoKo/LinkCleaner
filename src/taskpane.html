@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Defence in depth: no plugins, no <base> hijacking, no form posts. The pane renders
+       email content only as text (textContent), never as HTML. -->
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>UrpoKo's LinkCleaner</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script src="decode.js"></script>
+  <script src="links.js"></script>
+  <script src="tracking.js"></script>
+  <script src="taskpane.js"></script>
+  <link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+  <header>
+    <h1>Clean links</h1>
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="stripTracking" checked> Remove tracking</label>
+      <label class="toggle"><input type="checkbox" id="onlyWrapped" checked> Only changed links</label>
+    </div>
+  </header>
+  <p id="status">Loading…</p>
+  <ul id="links"></ul>
+  <p class="note">Opening a link here skips Proofpoint's click-time check. Only open links you trust.</p>
+</body>
+</html>

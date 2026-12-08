@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Offline preview of the task pane with a fake Office object and a sample email.
+  Open this file directly in a browser (no server, no Outlook needed).
+-->
+<head>
+  <meta charset="UTF-8">
+  <title>Task pane preview</title>
+  <link rel="stylesheet" href="../src/taskpane.css">
+  <script>
+    const SAMPLE_HTML = `<html><body>
+      <p>Hi, the report is <a href="https://urldefense.com/v3/__https://example.com/report?id=1&amp;name=Smith*Co__;Kw!!LpKI!kB3zT9x2Qm8yP4wV7n$">here</a>.</p>
+      <p>Old link: <a href="https://urldefense.proofpoint.com/v2/url?u=https-3A__www.example.com_path_page.html-3Fid-3D123&amp;d=DwMFaQ&amp;c=abc&amp;r=x&amp;m=y&amp;s=z&amp;e=">v2 page</a></p>
+      <p>Safe Links: <a href="https://eur02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.example.org%2Fdocs&amp;data=05%7C02&amp;reserved=0">docs</a></p>
+      <p>Newsletter: <a href="https://urldefense.com/v3/__https://www.example.com/webinar?id=7&amp;utm_source=newsletter&amp;utm_medium=email&amp;mc_eid=ab12cd__;!!LpKI!kB3z$">Register</a> and <a href="https://shop.example.com/sale?fbclid=IwAR0xyz">sale</a></p>
+      <p>Plain: <a href="https://www.example.net/">Example</a> and <a href="mailto:someone@example.com">mail</a></p>
+      <p>Pasted text URL: https://urldefense.com/v3/__https://example.fi/haku?q=p*iv*__;w6TDpA!!Q2xo!ZmF0$ end.</p>
+      <p>Broken: <a href="https://urldefense.com/v3/__https://example.com/a*b*c__;Kw!!Q2xo!ZmF0$">broken</a></p>
+    </body></html>`;
+    window.Office = {
+      onReady: cb => document.addEventListener('DOMContentLoaded', cb),
+      CoercionType: { Html: 'html' },
+      AsyncResultStatus: { Succeeded: 'succeeded' },
+      EventType: { ItemChanged: 'itemChanged' },
+      context: {
+        ui: {},
+        mailbox: {
+          addHandlerAsync() {},
+          item: { body: { getAsync: (type, cb) => cb({ status: 'succeeded', value: SAMPLE_HTML }) } }
+        }
+      }
+    };
+  </script>
+  <script src="../src/decode.js"></script>
+  <script src="../src/links.js"></script>
+  <script src="../src/tracking.js"></script>
+  <script src="../src/taskpane.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Clean links</h1>
+    <div class="toggles">
+      <label class="toggle"><input type="checkbox" id="stripTracking" checked> Remove tracking</label>
+      <label class="toggle"><input type="checkbox" id="onlyWrapped" checked> Only changed links</label>
+    </div>
+  </header>
+  <p id="status">Loading…</p>
+  <ul id="links"></ul>
+  <p class="note">Opening a link here skips Proofpoint's click-time check. Only open links you trust.</p>
+</body>
+</html>

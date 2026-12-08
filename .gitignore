@@ -1,0 +1,8 @@
+manifest.prod.xml
+node_modules/
+.env*
+*.key
+*.pem
+*.pfx
+*.crt
+.claude/
