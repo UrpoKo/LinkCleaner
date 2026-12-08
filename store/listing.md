@@ -61,12 +61,12 @@ Name, short description and version are read from `browser-extension/manifest.js
 
 ## Store listing (English)
 
-**Description** (≈1,900 characters; the store requires 250–10,000)
+**Description** (≈1,850 characters; contains no example addresses, because Partner Center checks every address-like text in the description; the store requires 250–10,000)
 
 ```
 Paste a link and see where it really goes.
 
-Email security services wrap every link in an email so they can check it when you click. The result is long, unreadable addresses such as urldefense.com/v3/__https://… or eur02.safelinks.protection.outlook.com/?url=…, which make it hard to see where a link leads and messy to share.
+Email security services wrap every link in an email so they can check it when you click. The result is a long, unreadable address that starts with the security service's own domain instead of the real site, which makes it hard to see where a link leads and messy to share.
 
 UrpoKo's LinkCleaner turns them back into the original address:
 
@@ -80,11 +80,12 @@ How to use it: copy a link and click the toolbar icon. The link is filled in and
 
 Private by design: everything runs on your own computer. The extension makes no network requests, stores nothing, has no analytics and no background script. It reads the clipboard only when you open the popup or click Paste.
 
-Links that decode to anything other than a normal web address (for example javascript:) are shown as text and never opened.
+Links that decode to anything other than a normal web address (for example a script link) are shown as text and never opened.
 
 Note: opening a cleaned link skips the click-time check of your email security service. Only open links you trust.
 
 License: this extension is licensed to you under the Apache License 2.0, not under the Microsoft Standard Application License Terms. Full license: https://github.com/UrpoKo/LinkCleaner/blob/main/LICENSE
+
 Source code: https://github.com/UrpoKo/LinkCleaner
 
 Not affiliated with or endorsed by Proofpoint, Inc. or Microsoft Corporation.
