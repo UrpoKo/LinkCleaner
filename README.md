@@ -200,4 +200,7 @@ Users who sideloaded the test version should remove it first, because both use t
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Apache License 2.0. See [LICENSE](LICENSE).
+
+If you fork this project or reuse its code, keep the [NOTICE](NOTICE) file, which credits
+UrpoKo's LinkCleaner and links back here. Apache 2.0 also requires you to mark the files you changed.

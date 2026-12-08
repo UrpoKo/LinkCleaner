@@ -1,0 +1,9 @@
+UrpoKo's LinkCleaner
+Copyright 2026 Urpo Kotipalo
+
+This product includes software developed by Urpo Kotipalo:
+UrpoKo's LinkCleaner - https://github.com/UrpoKo/LinkCleaner
+
+The Proofpoint URL Defense decoding rules follow Proofpoint's published
+reference decoder (urldecoder.py). This project is not affiliated with or
+endorsed by Proofpoint, Inc. or Microsoft Corporation.

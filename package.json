@@ -10,5 +10,5 @@
     "validate": "npx office-addin-manifest validate manifest.xml",
     "sync-extension": "node -e \"for (const f of ['decode.js','links.js','tracking.js']) require('fs').copyFileSync('src/'+f, 'browser-extension/'+f)\""
   },
-  "license": "MIT"
+  "license": "Apache-2.0"
 }
