@@ -57,6 +57,21 @@ extension's card. `npm test` fails if the extension's copy of the decoder is out
 If Developer mode or Load unpacked is greyed out, company policy blocks unpacked extensions.
 IT can deploy it instead, either through the Edge Add-ons store or as a forced install via Intune or Group Policy.
 
+### Publishing to Microsoft Edge Add-ons
+
+1. Raise `version` in `browser-extension/manifest.json`. Every upload needs a higher version.
+2. Run `npm test`, then `npm run package-extension`. This creates
+   `dist/linkcleaner-extension-<version>.zip` with `manifest.json` at the top level. It refuses to
+   build if the extension's decoder copy is out of date.
+3. If the popup's look changed, re-render the store images with `.scriptsender-store-images.ps1`.
+   It needs Microsoft Edge and writes `store/logo-300.png`, `store/screenshot-1280x800.png` and
+   `store/promo-440x280.png`.
+4. In Partner Center (https://partner.microsoft.com/dashboard/microsoftedge), with a personal
+   Microsoft account registered for the Edge program, create the extension, upload the zip and fill in the pages.
+   Every text and setting, including the privacy answers and notes for the reviewers, is ready
+   to copy from [store/listing.md](store/listing.md). The privacy policy is [PRIVACY.md](PRIVACY.md).
+5. Submit. Microsoft says certification takes up to seven business days.
+
 ## Files
 
 | File | Purpose |
@@ -68,6 +83,10 @@ IT can deploy it instead, either through the Edge Add-ons store or as a forced i
 | `src/taskpane.html`, `.js`, `.css` | The side panel |
 | `assets/` | Icons |
 | `browser-extension/` | Edge/Chrome extension: paste a link and get it cleaned. Holds copies of `decode.js`, `links.js` and `tracking.js`. |
+| `scripts/package-extension.js` | Builds the store zip of the extension (`npm run package-extension`) |
+| `scripts/render-store-images.ps1` | Renders the store logo, screenshot and promo tile with headless Edge |
+| `store/` | Edge Add-ons listing texts (`listing.md`), images, and their source pages (`store/src/`) |
+| `PRIVACY.md` | Privacy policy (linked from the store listing) |
 | `test/decode.test.js` | Unit tests for the decoder and the plain-text URL finder |
 | `test/tracking.test.js` | Unit tests for tracking-parameter removal |
 | `test/security.test.js` | Security regression tests |

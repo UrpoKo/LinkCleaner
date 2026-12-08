@@ -1,6 +1,6 @@
 {
   "name": "linkcleaner",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "Outlook add-in that lists the links in an email with Proofpoint URL Defense and Safe Links wrapping removed.",
   "scripts": {
@@ -8,7 +8,8 @@
     "certs": "npx office-addin-dev-certs install",
     "start": "node serve.js",
     "validate": "npx office-addin-manifest validate manifest.xml",
-    "sync-extension": "node -e \"for (const f of ['decode.js','links.js','tracking.js']) require('fs').copyFileSync('src/'+f, 'browser-extension/'+f)\""
+    "sync-extension": "node -e \"for (const f of ['decode.js','links.js','tracking.js']) require('fs').copyFileSync('src/'+f, 'browser-extension/'+f)\"",
+    "package-extension": "node scripts/package-extension.js"
   },
   "license": "Apache-2.0"
 }

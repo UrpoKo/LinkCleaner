@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><style>
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #201f1e;
+    background: linear-gradient(160deg, #eef4fb 0%, #dbe8f6 100%); position: relative; }
+  .copy { position: absolute; left: 72px; top: 160px; width: 540px; }
+  .copy img { width: 64px; height: 64px; border-radius: 12px; }
+  .copy h1 { font-size: 42px; font-weight: 600; margin: 22px 0 14px; line-height: 1.1; }
+  .copy p { font-size: 21px; line-height: 1.45; color: #3b3a39; margin: 0 0 22px; }
+  .copy ul { margin: 0; padding: 0; list-style: none; font-size: 18px; line-height: 1.9; color: #323130; }
+  .copy li::before { content: "✓"; color: #0f6cbd; font-weight: 700; margin-right: 10px; }
+  .browser { position: absolute; right: 56px; top: 56px; width: 600px; height: 688px;
+    border-radius: 12px; background: #fff; box-shadow: 0 18px 50px rgba(15,60,110,.22); overflow: hidden; }
+  .bar { height: 46px; background: #f3f2f1; border-bottom: 1px solid #e1dfdd; display: flex; align-items: center; padding: 0 14px; gap: 10px; }
+  .addr { flex: 1; height: 28px; border-radius: 14px; background: #fff; border: 1px solid #e1dfdd; }
+  .ext { width: 28px; height: 28px; border-radius: 6px; background: #dbe8f6; display: grid; place-items: center; }
+  .ext img { width: 18px; height: 18px; border-radius: 3px; }
+  iframe { position: absolute; right: 14px; top: 52px; border: 0; width: 460px; height: 515px;
+    transform: scale(1.22); transform-origin: top right; border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.18); background: #fff; }
+</style></head>
+<body>
+  <div class="copy">
+    <img src="logo.svg" alt="">
+    <h1>See where a link really goes</h1>
+    <p>Copy a wrapped link, click the icon, and get the original address back.</p>
+    <ul>
+      <li>Proofpoint URL Defense v1, v2 and v3</li>
+      <li>Microsoft Safe Links</li>
+      <li>Removes utm_*, fbclid and other trackers</li>
+      <li>Runs offline: nothing is sent anywhere</li>
+    </ul>
+  </div>
+  <div class="browser">
+    <div class="bar"><div class="addr"></div><div class="ext"><img src="logo.svg" alt=""></div></div>
+    <iframe id="popup" src="../../browser-extension/popup.html"></iframe>
+  </div>
+  <script>
+    // Fill the real popup with an example, as if the link had just been copied.
+    const EXAMPLE = [
+      'https://urldefense.com/v3/__https://www.example.com/events/webinar-2026?id=42&utm_source=newsletter&utm_medium=email&utm_campaign=dec*26&mc_eid=8f3a2b1c__;LQ!!LpKI!kB3zT9x2Qm8yP4wV7nH1jR6sD0fG5aE$',
+      'https://eur02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fshop.example.org%2Fsale%3Fcategory%3Doutdoor%26fbclid%3DIwAR0xYz&data=05%7C02%7C&reserved=0'
+    ].join('\n');
+    document.getElementById('popup').addEventListener('load', e => {
+      const d = e.target.contentDocument;
+      const input = d.getElementById('input');
+      input.value = EXAMPLE;
+      input.dispatchEvent(new Event('input'));
+      d.getElementById('hint').textContent = 'Pasted from clipboard';
+      input.blur();
+    });
+  </script>
+</body></html>

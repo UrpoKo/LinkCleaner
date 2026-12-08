@@ -6,3 +6,4 @@ node_modules/
 *.pfx
 *.crt
 .claude/
+dist/
